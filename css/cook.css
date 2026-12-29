@@ -1,0 +1,63 @@
+.cook-screen { max-width: 68rem; margin: 0 auto }
+.cook-header {
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:1rem;
+  align-items:center;
+  margin-bottom:1.5rem;
+}
+.cook-header h1 { text-align:center; font-size:clamp(1.3rem,2vw,2rem); line-height:1.18 }
+.cook-stage { display:grid; grid-template-columns: 46% 1fr; overflow:hidden }
+.cook-picture { width:100%; height:100%; min-height:0; object-fit:cover }
+.cook-current {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.3rem;
+  text-align:center;
+  padding:clamp(1.4rem,3vw,3rem);
+  min-height:27rem;
+}
+.cook-step { width:min(100%,20rem) }
+.cook-step .cook-subtitle { font-size:1.1rem }
+.cook-subtitle:focus { outline:none }
+.cook-step progress {
+  display:block; width:100%; height:.4rem; margin:.75rem auto 0;
+  border:0; border-radius:1rem; background:var(--lime);
+  color:var(--green); accent-color:var(--green); overflow:hidden; appearance:none;
+}
+.cook-step progress::-webkit-progress-bar { background:var(--lime) }
+.cook-step progress::-webkit-progress-value { background:var(--green); border-radius:1rem }
+.cook-step progress::-moz-progress-bar { background:var(--green) }
+.cook-instruction { text-wrap:pretty; font-weight:700; font-size:clamp(1.12rem,1.55vw,1.45rem); line-height:1.42; max-width:34ch; margin:0 }
+.cook-ring {
+  width:10.25rem; aspect-ratio:1; border-radius:50%;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:radial-gradient(closest-side,var(--paper) 89%,transparent 90%),
+             conic-gradient(var(--green) var(--remaining),var(--lime) 0);
+}
+.cook-time { font-weight:700; font-size:2rem; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.cook-label { color:var(--muted); font-size:.91rem }
+.cook-navigation,.cook-timer-controls { display:flex; gap:.7rem; justify-content:center; max-width:100% }
+.cook-navigation { width:100%; padding-top:1.2rem; border-top:1px solid var(--line) }
+.cook-navigation .btn { flex:1 }
+.cook-navigation .btn:disabled { opacity:.42; cursor:default }
+.cook-current .btn { min-height:44px; padding-inline:1rem }
+.cook-success { background:var(--lime); color:var(--green); border-radius:50%; display:grid; place-items:center; height:5rem; width:5rem }
+.cook-summary { margin:0; line-height:1.6; color:var(--muted) }
+.cook-ingredients { padding:0; margin:1rem 0 0; list-style:none }
+.cook-ingredients li { padding:.8rem 0; display:flex; align-items:baseline; gap:1rem; justify-content:space-between; border-top:1px solid var(--line) }
+.cook-ingredients strong { text-align:right; flex-shrink:0; max-width:45% }
+@media (max-width: 760px) {
+  .cook-stage { display:flex; flex-direction:column }
+  .cook-header { gap:.4rem; margin-bottom:1rem }
+  .cook-header h1 { font-size:1.14rem }
+  .cook-picture { height:clamp(8rem,25svh,16rem) }
+  .cook-current { min-height:0; gap:1rem; padding:1.15rem .9rem }
+  .cook-ring { width:8.4rem }
+  .cook-time { font-size:1.6rem }
+  .cook-instruction { font-size:1.06rem }
+  .cook-current .btn { padding-inline:.85rem; font-size:.95rem }
+  .cook-navigation { padding-top:1rem }
+}
