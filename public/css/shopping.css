@@ -1,0 +1,124 @@
+.shop-screen {
+  max-width: 54rem;
+  margin-inline: auto;
+}
+.shop-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+.shop-screen .shop-panel {
+  margin-top: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.shop-export:disabled { opacity: .45; cursor: default; }
+.shop-entry {
+  display: flex;
+  gap: .65rem;
+}
+.shop-entry input, .shop-edit input {
+  min-width: 0;
+  flex: 1;
+  width: 100%;
+  min-height: 3.125rem;
+  padding: .75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.shop-entry input:focus, .shop-edit input:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+.shop-entry .btn { flex-shrink: 0; }
+.shop-edit { display: grid; gap: 1.1rem; }
+.shop-edit h2 { padding-right: 2rem; }
+.shop-edit input { display: block; margin-top: .45rem; }
+.shop-progress:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 1.35rem 0 1.8rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.shop-progress progress {
+  flex: 1;
+  width: 0;
+  height: .45rem;
+  border: none;
+  border-radius: .5rem;
+  overflow: hidden;
+  appearance: none;
+  background: var(--lime);
+}
+.shop-progress progress::-webkit-progress-bar { background: var(--lime); }
+.shop-progress progress::-webkit-progress-value { background: var(--green); border-radius:.5rem; }
+.shop-progress progress::-moz-progress-bar { background: var(--green); border-radius:.5rem; }
+.shop-lists h2 { font-size: 1.2rem; }
+.shop-lists ul { list-style: none; padding: 0; margin: .45rem 0 0; }
+.shop-lists ul + .shop-heading { margin-top: 1.35rem; }
+.shop-row { display: flex; align-items: center; }
+.shop-row + .shop-row { border-top: 1px solid var(--line); }
+.shop-row label {
+  display: flex;
+  flex: 1;
+  gap: .9rem;
+  min-width: 0;
+  min-height: 3.7rem;
+  padding-block: .75rem;
+  align-items: center;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.shop-row input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  cursor: pointer;
+  accent-color: var(--green);
+}
+.shop-screen .shop-row button {
+  color: var(--muted);
+  border-color: transparent;
+  flex: none;
+  background: transparent;
+}
+.shop-screen .shop-row button:hover { color: var(--green); background: var(--lime); }
+.shop-screen .shop-row [data-remove]:hover { color: #a31a15; background: #fff0ed; }
+.shop-clear {
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  min-height: 2.75rem;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.shop-clear:hover { text-decoration: underline; }
+.shop-checked label span { color: var(--muted); text-decoration: line-through; }
+.shop-empty {
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  padding: 3rem 0 1.8rem;
+  text-align: center;
+}
+.shop-empty > svg { color: var(--green); }
+.shop-empty p { max-width: 32ch; line-height: 1.5; }
+@media (max-width: 35rem) {
+  .shop-screen .shop-export, .shop-screen .shop-entry .btn {
+    width: 3.125rem;
+    min-width: 3.125rem;
+    padding: 0;
+    aspect-ratio: 1;
+  }
+  .shop-export span, .shop-entry .btn span { display: none; }
+  .shop-row label { gap: .65rem; }
+  .shop-entry input { padding-inline: .7rem; }
+}

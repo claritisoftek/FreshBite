@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS freshbite_catalog (
+ id INTEGER PRIMARY KEY,
+ revision INTEGER NOT NULL,
+ body TEXT NOT NULL
+);

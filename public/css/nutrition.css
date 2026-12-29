@@ -1,0 +1,80 @@
+.nutri-head, .nutri-row, .nutri-days, .nutri-entry, .nutri-food {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.nutri-head { flex-wrap: wrap; margin-bottom: 24px; }
+.nutri-days { flex-wrap: wrap; gap: 4px; }
+.nutri-days input, .nutri-form :is(select,input) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font: inherit;
+  min-width: 0;
+}
+.nutri-days input { width: 10.25rem; }
+.nutri-today { color: var(--green); font-weight: 700; min-height: 44px; padding: 0 6px; }
+.nutri-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 4fr) minmax(330px, 6fr);
+  gap: 22px;
+  align-items: start;
+}
+.nutri .panel { padding: clamp(16px,2.3vw,32px); }
+.nutri-stats { text-align: center; }
+.nutri-meter {
+  display: grid;
+  place-items: center;
+  max-width: 16rem;
+  width: 85%;
+  margin: 0 auto 18px;
+}
+.nutri-meter > * { grid-area: 1 / 1; }
+.nutri-meter svg { fill: none; stroke-width: 12; width: 100%; transform: rotate(-90deg); }
+.nutri-meter div { font-weight: 700; font-size: 1.125rem; }
+.nutri-meter strong { display: block; font-size: clamp(2rem,4vw,2.8rem); letter-spacing: -.045em; line-height: 1.15; }
+.nutri small { color: var(--muted); display: block; font-size: .875rem; font-weight: 400; margin-top: 4px; }
+.nutri-meter small { font-size: 1rem; }
+.nutri-macros { margin: 28px 0 18px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.nutri-macros span { font-size: .875rem; }
+.nutri-macros strong { display: block; font-size: 1.125rem; margin: 4px 0 10px; }
+.nutri-track { height: 8px; background: var(--line); border-radius: 6px; }
+.nutri-track div { height: 100%; border-radius: inherit; }
+.nutri-stats p { font-size: .875rem; max-width: 34ch; margin: 0 auto; line-height: 1.5; }
+.nutri-row { margin-bottom: 16px; }
+.nutri-row h2 { font-size: 1.35rem; }
+.nutri-row .btn { padding-inline: 16px; }
+.nutri-entry { border-top: 1px solid var(--line); gap: 4px; padding: 16px 0; }
+.nutri-entry:last-child { padding-bottom: 0; }
+.nutri-entry .icon-btn { color: var(--muted); flex: none; }
+.nutri-entry .icon-btn:hover { color: #b53125; }
+.nutri-food { text-align: left; justify-content: flex-start; }
+.nutri-food:hover strong { color: var(--green); }
+.nutri-food img { width: clamp(50px,6vw,80px); aspect-ratio: 1; object-fit: cover; border-radius: 14px; flex: none; }
+.nutri-empty { display: grid; justify-items: center; gap: 10px; text-align: center; margin: 3rem auto; max-width: 28ch; }
+.nutri-empty svg { color: var(--green); }
+.nutri-form { display: grid; gap: 18px; }
+.nutri-form h2 { padding-right: 38px; }
+.nutri-form label { display: grid; gap: 8px; font-weight: 700; min-width: 0; }
+.nutri-form :is(select,input) { width: 100%; font-weight: 400; }
+@media (max-width: 960px) {
+  .nutri-layout { grid-template-columns: minmax(0,1fr); }
+  .nutri-macros { max-width: 26rem; margin-inline: auto; }
+  .nutri-meter { max-width: 13rem; }
+}
+@media (max-width: 440px) {
+  .nutri-head { margin-bottom: 14px; }
+  .nutri-days { gap: 0; }
+  .nutri-days input { width: 9rem; font-size: .9rem; padding-inline: 6px; }
+  .nutri-today { padding-inline: 3px; font-size: .875rem; }
+  .nutri-row .btn { padding-inline: 12px; font-size: .875rem; }
+  .nutri-row h2 { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nutri-meter circle:last-of-type { animation: nutri-fill .65s ease-out; }
+  @keyframes nutri-fill { from { stroke-dashoffset: 100; } }
+}

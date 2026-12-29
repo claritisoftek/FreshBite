@@ -1,0 +1,23 @@
+{
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.mjs",
+    "build": "esbuild src/macros.js --bundle --minify --format=esm --outfile=public/js/macros.js",
+    "pages": "node scripts/pages.mjs",
+    "release": "npm run build && npm run pages && node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "three": "0.187.0"
+  },
+  "name": "freshbite",
+  "description": "FreshBite recipe discovery, meal planning and guided cooking.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "GPL-3.0-or-later"
+}
